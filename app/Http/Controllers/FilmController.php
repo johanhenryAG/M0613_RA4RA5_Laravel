@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Http\Request;//
 
 class FilmController extends Controller
 {
@@ -83,6 +84,64 @@ class FilmController extends Controller
 
         
     // }
+
+    /**
+     * Lista de todas las peliculas
+     */
+
+        public function listFilms()
+    {
+        $title = "Listado de todas las pelis";
+        $films = FilmController::readFilms();
+
+        return view('films.list', ["films" => $films, "title" => $title]);
+    }
+
+
+    /**
+     * Devuelve true si la película ya existe en los datos, false si no existe
+     */
+    public function isFilm($name = null): bool
+    {
+        $films = FilmController::readFilms();
+
+        foreach ($films as $film) {
+            if (strtolower(trim($film['name'])) == strtolower(trim($name)))
+                return true;
+        }
+        return false;
+    }
+
+    /**
+     * Añade una película nueva si no existe y muestra el listado completo
+     */
+    public function createFilm(Request $request)
+    {
+        $name = $request->input('name');
+
+        // Si ya existe, volvemos a la página de inicio con un error
+        if ($this->isFilm($name)) {
+            return redirect('/')->with('error', "La película '$name' ya existe");
+        }
+
+        // Si no existe, la añadimos al final de la lista
+        $films = FilmController::readFilms();
+        $films[] = [
+            'name'     => $name,
+            'year'     => (int) $request->input('year'),
+            'genre'    => $request->input('genre'),
+            'country'  => $request->input('country'),
+            'duration' => (int) $request->input('duration'),
+            'img_url'  => $request->input('img_url'),
+        ];
+
+
+                // Guardamos la lista completa en el archivo JSON
+        Storage::put('/public/films.json', json_encode($films, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+
+        // Mostramos todas las películas, incluida la nueva
+        return $this->listFilms();
+    }
 
     /**
      * Lista las películas de un año concreto
