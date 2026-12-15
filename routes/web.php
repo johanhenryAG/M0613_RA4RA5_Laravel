@@ -25,16 +25,16 @@ Route::middleware('year')->group(function() {
         Route::get('oldFilms/{year?}',[FilmController::class, "listOldFilms"])->name('oldFilms');
         Route::get('newFilms/{year?}',[FilmController::class, "listNewFilms"])->name('newFilms');
         // Route::get('films/{year?}/{genre?}',[FilmController::class, "listFilms"])->name('listFilms');
-        Route::get('filmsByYear/{year}',[FilmController::class, "listFilmsByYear"])->name('filmsByYear');
-        Route::get('filmsByGenre/{genre}',[FilmController::class, "listFilmsByGenre"])->name('filmsByGenre');
+        Route::get('filmsByYear/{year?}',[FilmController::class, "listFilmsByYear"])->name('filmsByYear');
+        Route::get('filmsByGenre/{genre?}',[FilmController::class, "listFilmsByGenre"])->name('filmsByGenre');
         Route::get('sortFilms',[FilmController::class, "sortFilms"])->name('sortFilms');
         Route::get('countFilms',[FilmController::class, "countFilms"])->name('countFilms');
         Route::get('films',[FilmController::class, "listFilms"])->name('listFilms'); //
     });
 
+    });//
     Route::group(['prefix' => 'filmin'], function () { //
     Route::post('film', [FilmController::class, 'createFilm'])->name('film'); //
-});//
-});
+    });
 
 

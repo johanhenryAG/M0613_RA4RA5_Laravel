@@ -21,12 +21,10 @@
         <li><a href=/filmout/films>Pelis</a></li>
         <li><a href="/filmout/sortFilms">Pelis ordenadas por año mas reciente a menos reciente</a></li>
         <li><a href="/filmout/countFilms">Contador de Pelis</a></li>
-        <li><a href="/filmout/filmsbyGenre">Pelis por Género</a></li>
-
+        <li><a href="/filmout/filmsByGenre">Pelis por Género</a></li>
     </ul>
 
     <h2 class="mt-4">Añadir Película</h2>
-
     @if(session('error'))
         <div class="alert alert-danger">{{ session('error') }}</div>
     @endif
@@ -53,7 +51,7 @@
         <br>
         
         <button type="submit">Enviar</button>
-    </form 
+    </form>
 
 
     <!-- Add Bootstrap JS and Popper.js (required for Bootstrap) -->
