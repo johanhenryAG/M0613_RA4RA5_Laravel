@@ -54,5 +54,13 @@
         "country": "españa",
         "duration": 75,
         "img_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQ9GKqg904lhBP93yF7vPyqqRQNLE1FuK6cITSs1hjEA&s=10"
+    },
+    {
+        "name": "Titanic",
+        "year": 2000,
+        "genre": "Romance",
+        "country": "Estados Unidos",
+        "duration": 200,
+        "img_url": "https://www.google.com/imgres?q=titanic&imgurl=https%3A%2F%2Fm.media-amazon.com%2Fimages%2FM%2FMV5BYzYyN2FiZmUtYWYzMy00MzViLWJkZTMtOGY1ZjgzNWMwN2YxXkEyXkFqcGc%40._V1_.jpg&imgrefurl=https%3A%2F%2Fwww.imdb.com%2Fes-es%2Ftitle%2Ftt0120338%2F&docid=nS1uVWe4JaOwYM&tbnid=G0-YcwWUu-k8QM&vet=12ahUKEwjrte6PnNiYAxXQVKQEHXWeLYEQnPAOegQILRAA..i&w=2015&h=3000&hcb=2&ved=2ahUKEwjrte6PnNiYAxXQVKQEHXWeLYEQnPAOegQILRAA"
     }
 ]
