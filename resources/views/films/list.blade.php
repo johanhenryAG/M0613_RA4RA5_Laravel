@@ -1,3 +1,9 @@
+@extends('layouts.master')
+
+@section('titulo', $title)
+
+@section('contenido')
+
 <h1>{{$title}}</h1>
 
 @if(empty($films))
@@ -27,3 +33,5 @@
     </table>
 </div>
 @endif
+
+@endsection
