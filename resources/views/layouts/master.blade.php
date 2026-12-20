@@ -18,7 +18,7 @@
             <img src="{{ asset('img/header.png') }}" 
              alt="Cabecera de la web"
              class="header-image">
-    </header
+    </header>
 
     <main class="container">
         @yield('contenido')
